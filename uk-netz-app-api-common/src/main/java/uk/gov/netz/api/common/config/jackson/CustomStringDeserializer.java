@@ -13,7 +13,8 @@ public class CustomStringDeserializer extends StringDeserializer {
 
     private static final long serialVersionUID = 1L;
     private static final int MAX_LENGTH_ALLOWED = 50000;
-    private static final Pattern REGEX_PATTERN = Pattern.compile("[\\p{Cntrl}&&[^\\p{Space}]]");
+    private static final Pattern REGEX_PATTERN =
+            Pattern.compile("[[\\p{Cntrl}&&[^\\p{Space}]]\\p{IsNoncharacter_Code_Point}]");
 
     @Override
     public String deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
